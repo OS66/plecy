@@ -111,7 +111,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #f5d873;outline-offset
 <section class="timer" aria-label="Minutnik treningu">
 <div class="t-top"><p class="cap" id="tCap">minutnik</p><span class="phase" id="tPhase">gotowe</span></div>
 <p class="t-note">Połóż telefon tak, żeby widzieć ekran, i wciśnij „Start”. Minutnik poprowadzi cię przez cały trening — od rozgrzewki do końca.</p>
-<div class="t-media"><img id="tImg" src="img/1796129569454_Back_Stretching_GIF_by_GOODLIFE_klubas.gif" alt="Koci grzbiet"></div>
+<div class="t-media"><img id="tImg" src="img/1796129569454_Back%20Stretching%20GIF%20by%20GOODLIFE%20klubas.gif" alt="Koci grzbiet"></div>
 <div class="t-main">
 <div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a4080" stroke-width="10"/><circle id="tArc" cx="60" cy="60" r="52" fill="none" stroke="#f5d873" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><b id="tTime">1:00</b></div>
 <div><p class="t-name" id="tName">Koci grzbiet</p><p class="t-side" id="tSide"></p><p class="t-next" id="tNext"></p></div>
@@ -165,7 +165,8 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #f5d873;outline-offset
 /* === Raport do mamy: wklej tu adres wdrożonego Google Apps Script (kończy się na /exec) === */
 const REPORT_URL='https://script.google.com/macros/s/AKfycbxLwOOxjclXgAzPtnHoxVky9CrxJJICKi6_bUN7pLyNvozmURV-EENV94g1yVAj19y1ig/exec';
 const REPORT_KEY='plecy-2026';
-const FILE={catcow:'1796129569454_Back_Stretching_GIF_by_GOODLIFE_klubas.gif',armcircles:'867.gif',birddog:'Workout_Motivation_GIF_by_Openfit.gif',deadbug:'Fitness_Workout_GIF.gif',bridge:'Fitness_Working_Out_GIF_by_8fit.gif',band:'Fitness_Workout_GIF_by_STRAFFR.gif',row:'Dumbbell_Row_GIF_by_JLFITNESSMIAMI.gif',yt:'0_C9-oGM2CLI1LXfi1.gif',doorway:'doorwayChestStretch.gif',table:'1796131754345_image.png'};
+const FILE={catcow:'1796129569454_Back Stretching GIF by GOODLIFE klubas.gif',armcircles:'867.gif',birddog:'Workout Motivation GIF by Openfit.gif',deadbug:'Fitness Workout GIF.gif',bridge:'Fitness Working Out GIF by 8fit.gif',band:'Fitness Workout GIF by STRAFFR.gif',row:'Dumbbell Row GIF by JLFITNESSMIAMI.gif',yt:'0_C9-oGM2CLI1LXfi1.gif',doorway:'doorwayChestStretch.gif',table:'1796131754345_image.png'};
+for(const k in FILE)FILE[k]=encodeURIComponent(FILE[k]);
 const EX=[
  {id:'catcow',n:'Koci grzbiet',d:'60 s',sec:'warm',cue:'Na czworakach. Wdech — brzuch w dół, głowa w górę. Wydech — plecy w łuk, broda do klatki. Powoli.',eff:'Rozrusza cały kręgosłup, kręg po kręgu.',q:'cat cow stretch'},
  {id:'armcircles',n:'Krążenia ramion',d:'40 s',sec:'warm',cue:'Stań prosto, ręce w bok. Małe kółka do przodu, potem do tyłu, coraz większe.',eff:'Rozgrzewa barki przed ćwiczeniami na plecy.',q:'arm circles exercise'},
