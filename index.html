@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proste plecy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojny, po koleżeńsku, krótko — dla nastolatka
+   IDEA: kieszonkowy trener — minutnik prowadzi od startu do końca
+   PICTURE: pętla wideo z ćwiczeniem w minutniku i na kartach
+   COLOUR and TYPE: kremowe tło, granat, słoneczny żółty, lawenda; Outfit + Caveat
+   LAYOUT: jedna kolumna 480px pod telefon, pasek minutnika przyklejony na dole */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f2f1;color:#1f2552;font:400 15px/1.45 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:480px;margin:0 auto;padding:30px 16px 130px;display:flex;flex-direction:column;gap:16px}
+.hand{font-family:Caveat,cursive;font-weight:500}
+.cap{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6e6e8c}
+.brand{margin:0;font-size:44px;line-height:1;font-weight:700;letter-spacing:.04em}
+.motto{align-self:flex-start;margin:0;background:#eceafb;border-radius:22px;padding:12px 22px;transform:rotate(-1.2deg);box-shadow:0 10px 24px -18px rgba(31,37,82,.35);font-size:24px;line-height:1.1}
+.hero{position:relative;overflow:hidden;background:#fdfbf8;border-radius:26px;padding:22px;box-shadow:0 10px 30px -18px rgba(31,37,82,.18);display:flex;flex-direction:column;gap:14px}
+.sun{position:absolute;right:22px;top:20px;width:56px;height:56px;border-radius:50%;background:#f5d873}
+.hero h2{margin:0;font-size:26px;line-height:1.15;font-weight:600;max-width:240px}
+.muted{margin:0;color:#5e6290;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ece8f1;padding-top:14px;text-align:center}
+.stats div+div{border-left:1px solid #ece8f1}
+.stats b{display:block;font-size:22px;font-weight:600}
+.stats span{font-size:12.5px;color:#6e6e8c}
+.plan{display:flex;flex-direction:column;gap:6px;background:#fbf0c8;border-radius:18px;padding:12px 14px}
+.plan p{margin:0;font-size:14px}
+.plan b{display:inline-block;min-width:64px;color:#a0781f;font-weight:600}
+.log{background:#fdfbf8;border-radius:22px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 30px -22px rgba(31,37,82,.25)}
+.log p{margin:2px 0 0;font-size:14px;color:#5e6290}
+.dots{display:flex;gap:8px}
+.dots i{width:26px;height:26px;border-radius:50%;background:#eceafb;display:flex;align-items:center;justify-content:center;font:600 13px Outfit;font-style:normal;color:#262b57}
+.dots i.on{background:#f5d873}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:10px 4px 0;gap:10px}
+.sec h2{margin:0;font-size:22px;font-weight:600}
+.sec .hand{font-size:19px;color:#6e6e8c}
+.card{background:#fdfbf8;border-radius:26px;padding:10px 10px 18px;box-shadow:0 10px 30px -20px rgba(31,37,82,.25);display:flex;flex-direction:column;gap:14px}
+.pic{position:relative;border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:16/10}
+.pic video,.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.num{position:absolute;left:10px;bottom:6px;background:#fdfbf8;border-radius:999px;padding:0 10px;font-size:22px;color:#7d84d6}
+.body{display:flex;flex-direction:column;gap:9px;padding:0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row h3{margin:0;font-size:19px;font-weight:600;line-height:1.2}
+.dose{background:#fbf0c8;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.cue{margin:0;font-size:14px;color:#5e6290}
+.eff{background:#eceafb;border-radius:14px;padding:10px 12px}
+.eff .cap{font-size:10.5px;letter-spacing:.2em}
+.eff p+p{margin:3px 0 0;font-size:13.5px}
+.btn{align-self:flex-start;background:#262b57;color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:500;text-decoration:none}
+.card.now{outline:3px solid #f5d873;outline-offset:2px}
+.rules{position:relative;overflow:hidden;background:#262b57;color:#dfe1fb;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.rules .cap{color:#a9addb}
+.rules h3{margin:0;font-size:20px;font-weight:600;color:#fff}
+.rl{display:flex;gap:10px;align-items:flex-start}
+.rl i{width:20px;height:20px;border-radius:50%;background:#f5d873;color:#262b57;font:600 11px Outfit;font-style:normal;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.rl p{margin:0;font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:baseline;padding:6px 4px 0}
+.foot .hand{font-size:19px;color:#6e6e8c}
+.timer{background:#262b57;color:#eef0ff;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 30px -18px rgba(31,37,82,.5)}
+.timer .cap{color:#a9addb}
+.t-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phase{border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#3a4080;color:#eef0ff}
+.phase.work{background:#f5d873;color:#262b57}
+.phase.rest{background:#c3c6f1;color:#262b57}
+.t-note{margin:0;background:#3a4080;border-radius:14px;padding:10px 12px;font-size:13.5px}
+.t-media{border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:16/10}
+.t-media video,.t-media img{display:block;width:100%;height:100%;object-fit:contain}
+.t-main{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;width:120px;height:120px}
+.ring svg{display:block}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
+.t-name{margin:0;font-size:21px;font-weight:600;line-height:1.2;color:#fff}
+.t-side{margin:4px 0 0;font-family:Caveat,cursive;font-size:22px;color:#f5d873;min-height:24px;line-height:1.1}
+.t-next{margin:6px 0 0;font-size:13px;color:#a9addb}
+.t-bar{height:6px;border-radius:6px;background:#3a4080;overflow:hidden}
+.t-bar i{display:block;height:100%;width:0;background:#f5d873;transition:width .3s linear}
+.t-meta{display:flex;justify-content:space-between;font-size:12.5px;color:#a9addb}
+.t-btns{display:flex;gap:8px}
+.t-btns button,.b-tick{flex:1;min-height:46px;border:none;border-radius:999px;font:600 15px Outfit,sans-serif;cursor:pointer}
+.b-main{background:#f5d873;color:#262b57}
+.b-sec{background:#3a4080;color:#eef0ff}
+.b-tick{flex:none;align-self:center;min-height:40px;padding:0 16px;font-weight:500;font-size:13px}
+button:focus-visible,.btn:focus-visible{outline:3px solid #f5d873;outline-offset:2px}
+.mini{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#262b57;color:#fff;border-radius:24px;padding:12px 12px 12px 20px;display:none;align-items:center;gap:14px;box-shadow:0 18px 40px -8px rgba(31,37,82,.7);border:3px solid #fff;z-index:50}
+.mini.on{display:flex}
+.mini.work{background:#f5d873;color:#262b57}
+.mini.rest{background:#c3c6f1;color:#262b57}
+.mini .mt{font-size:40px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:92px}
+.mini .mx{flex:1;display:flex;flex-direction:column;gap:2px}
+.mini .mp{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.mini .mn{font-size:16px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini button{border:none;border-radius:999px;background:#262b57;color:#fff;font:600 15px Outfit;padding:14px 18px;cursor:pointer;min-height:48px}
+.mini:not(.work):not(.rest) button{background:#f5d873;color:#262b57}
+#cards{display:flex;flex-direction:column;gap:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="display:flex;flex-direction:column;gap:6px;padding:0 4px">
+<h1 class="brand hand" style="font-size:56px;font-weight:600;letter-spacing:0;color:#262b57">just do it!</h1>
+<p class="cap">plecy · 3× w tygodniu · 15 minut</p>
+</div>
+<p class="motto hand">to tylko<br>15 minut</p>
+
+<section class="timer" aria-label="Minutnik treningu">
+<div class="t-top"><p class="cap" id="tCap">minutnik</p><span class="phase" id="tPhase">gotowe</span></div>
+<p class="t-note">Połóż telefon tak, żeby widzieć ekran, i wciśnij „Start”. Minutnik poprowadzi cię przez cały trening — od rozgrzewki do końca.</p>
+<div class="t-media"><img id="tImg" src="img/1796129569454_Back_Stretching_GIF_by_GOODLIFE_klubas.gif" alt="Koci grzbiet"></div>
+<div class="t-main">
+<div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a4080" stroke-width="10"/><circle id="tArc" cx="60" cy="60" r="52" fill="none" stroke="#f5d873" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><b id="tTime">1:00</b></div>
+<div><p class="t-name" id="tName">Koci grzbiet</p><p class="t-side" id="tSide"></p><p class="t-next" id="tNext"></p></div>
+</div>
+<div class="t-bar"><i id="tBar"></i></div>
+<div class="t-meta"><span id="tRound">rozgrzewka</span><span id="tLeft"></span></div>
+<div class="t-btns"><button type="button" class="b-main" id="bStart">Start</button><button type="button" class="b-sec" id="bReset">Reset</button></div>
+<button type="button" class="b-sec b-tick" id="bTick" aria-pressed="true">Tykanie: wł.</button>
+<p id="tLive" class="sr" aria-live="polite"></p>
+</section>
+
+<section class="hero">
+<div class="sun"></div>
+<p class="cap">trening w pokoju</p>
+<h2>Silne plecy, prosta postawa</h2>
+<p class="muted">Potrzebujesz: miejsca na podłodze, stołu, gumy i hantli 1,5 kg.</p>
+<div class="stats"><div><b>15′</b><span>razem</span></div><div><b>6</b><span>ćwiczeń w obwodzie</span></div><div><b>2</b><span>obwody</span></div></div>
+<div class="plan">
+<p><b>2 min</b>rozgrzewka: koci grzbiet i krążenia ramion</p>
+<p><b>12 min</b>2 obwody: 40 s pracy, 20 s przerwy</p>
+<p><b>1 min</b>rozciąganie: przy stole i we framudze drzwi</p>
+</div>
+</section>
+
+<section class="log" aria-label="Twoje treningi">
+<div><p class="cap">ten tydzień</p><p id="logTxt">0 z 3 treningów</p></div>
+<div class="dots" id="dots"><i>1</i><i>2</i><i>3</i></div>
+</section>
+
+
+<div id="cards"></div>
+
+<section class="rules">
+<div class="sun" style="width:52px;height:52px"></div>
+<p class="cap">zasady</p>
+<h3>Krok po kroku</h3>
+<div class="rl"><i>1</i><p>3 razy w tygodniu, np. poniedziałek, środa, piątek. Między treningami dzień przerwy.</p></div>
+<div class="rl"><i>2</i><p>Ruch powoli i pod kontrolą. Jakość jest ważniejsza niż liczba powtórzeń.</p></div>
+<div class="rl"><i>3</i><p>Obie strony ciała pracują tyle samo — prawa i lewa.</p></div>
+<div class="rl"><i>4</i><p>Gdy jest łatwo, a technika się trzyma — weź hantle 1,5 kg albo krócej złóż gumę.</p></div>
+<div class="rl"><i>5</i><p>Ból (nie zmęczenie mięśni) — przerwij i powiedz mamie.</p></div>
+</section>
+
+<div class="foot"><p class="cap">proste plecy</p><span class="hand">с любовью, мама ♡</span></div>
+</div>
+
+<div class="mini" id="mini" role="timer"><span class="mt" id="mTime">0:00</span><span class="mx"><span class="mp" id="mPhase"></span><span class="mn" id="mName"></span><span id="sHint" style="display:none;font-size:12.5px;font-weight:600">dotknij ekranu — wróci dźwięk</span></span><button type="button" id="mBtn">Pauza</button></div>
+
+<script>
+{
+/* === Raport do mamy: wklej tu adres wdrożonego Google Apps Script (kończy się na /exec) === */
+const REPORT_URL='https://script.google.com/macros/s/AKfycbxLwOOxjclXgAzPtnHoxVky9CrxJJICKi6_bUN7pLyNvozmURV-EENV94g1yVAj19y1ig/exec';
+const REPORT_KEY='plecy-2026';
+const FILE={catcow:'1796129569454_Back_Stretching_GIF_by_GOODLIFE_klubas.gif',armcircles:'867.gif',birddog:'Workout_Motivation_GIF_by_Openfit.gif',deadbug:'Fitness_Workout_GIF.gif',bridge:'Fitness_Working_Out_GIF_by_8fit.gif',band:'Fitness_Workout_GIF_by_STRAFFR.gif',row:'Dumbbell_Row_GIF_by_JLFITNESSMIAMI.gif',yt:'0_C9-oGM2CLI1LXfi1.gif',doorway:'doorwayChestStretch.gif',table:'1796131754345_image.png'};
+const EX=[
+ {id:'catcow',n:'Koci grzbiet',d:'60 s',sec:'warm',cue:'Na czworakach. Wdech — brzuch w dół, głowa w górę. Wydech — plecy w łuk, broda do klatki. Powoli.',eff:'Rozrusza cały kręgosłup, kręg po kręgu.',q:'cat cow stretch'},
+ {id:'armcircles',n:'Krążenia ramion',d:'40 s',sec:'warm',cue:'Stań prosto, ręce w bok. Małe kółka do przodu, potem do tyłu, coraz większe.',eff:'Rozgrzewa barki przed ćwiczeniami na plecy.',q:'arm circles exercise'},
+ {id:'birddog',n:'Bird dog',d:'40 s',sec:'main',cue:'Na czworakach, plecy płaskie jak stół. Prawa ręka do przodu, lewa noga do tyłu, 2 s pauzy, zmiana.',eff:'Głębokie mięśnie wzdłuż kręgosłupa — trzymają go prosto.',q:'bird dog exercise how to'},
+ {id:'deadbug',n:'Dead bug',d:'40 s',sec:'main',cue:'Leżysz na plecach, dół pleców przyklejony do podłogi. Opuść przeciwną rękę i nogę, wróć, zmiana.',eff:'Mięśnie brzucha stabilizują kręgosłup od przodu.',q:'dead bug exercise how to'},
+ {id:'bridge',n:'Mostek biodrowy',d:'40 s',sec:'main',cue:'Na plecach, stopy blisko pośladków. Unieś biodra do linii kolana–barki, 1 s na górze, powoli w dół.',eff:'Pośladki i dół pleców — miednica stoi równo.',q:'glute bridge how to'},
+ {id:'yt',n:'Y-T na brzuchu',d:'40 s',sec:'main',cue:'Leżysz na brzuchu, czoło tuż nad podłogą. Ręce w górę w Y, potem w bok w T. Ściągaj łopatki. Na początek bez ciężaru, potem hantle 1,5 kg.',eff:'Górna część pleców — koniec z garbieniem się.',q:'prone Y T raise how to'},
+ {id:'band',n:'Rozciąganie gumy',d:'40 s',sec:'main',cue:'Guma przed klatką, ręce proste. Rozciągnij do klatki, ściągnij łopatki, powoli wróć.',eff:'Mięśnie między łopatkami — barki do tyłu, lepsza postawa.',q:'resistance band pull apart how to'},
+ {id:'row',n:'Wiosłowanie hantlem z oparciem o stół',d:'20 s + 20 s',sec:'main',sides:['prawa ręka','lewa ręka'],cue:'Wolna ręka na stole, nogi w lekkim wykroku, plecy płaskie. Ciągnij łokieć do biodra, nie skręcaj tułowia.',eff:'Najszerszy grzbietu — obie strony pleców pracują równo.',q:'one arm dumbbell row supported how to'},
+ {id:'table',n:'Rozciąganie przy stole',d:'30 s',sec:'cool',img:1,cue:'Ręce na krawędzi stołu, cofnij biodra, plecy proste, głowa między ramionami. Spokojny oddech.',eff:'Wydłuża kręgosłup i rozciąga boki pleców.',q:'lat stretch on table'},
+ {id:'doorway',n:'Rozciąganie we framudze',d:'30 s',sec:'cool',cue:'Dłonie lub przedramiona na framudze drzwi, mały krok do przodu, aż poczujesz rozciąganie w klatce.',eff:'Otwiera klatkę piersiową — przeciw garbieniu się.',q:'doorway chest stretch'}
+];
+const SEC={warm:['Rozgrzewka · 2 minuty','na start'],main:['Obwód · 6 minut','powtórz 2 razy'],cool:['Rozciąganie · 1 minuta','i wolne']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let last='',html='';
+EX.forEach((e,i)=>{
+ if(e.sec!==last){last=e.sec;html+=`<div class="sec"><h2>${SEC[e.sec][0]}</h2><span class="hand">${SEC[e.sec][1]}</span></div>`;}
+ const media=`<img src="img/${FILE[e.id]}" alt="${esc(e.n)}" loading="lazy">`;
+ html+=`<article class="card" data-i="${i}"><div class="pic">${media}<span class="num hand">${String(i+1).padStart(2,'0')}</span></div><div class="body"><div class="row"><h3>${esc(e.n)}</h3><span class="dose">${esc(e.d)}</span></div><p class="cue">${esc(e.cue)}</p><div class="eff"><p class="cap">co daje</p><p>${esc(e.eff)}</p></div><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">Zobacz wideo →</a></div></article>`;
+});
+document.getElementById('cards').innerHTML=html;
+
+/* kolejność kroków minutnika */
+const S=[];
+const by=id=>EX.findIndex(e=>e.id===id);
+const add=(k,d,id,extra)=>S.push(Object.assign({k,d,id,n:EX[by(id)].n,card:by(id)},extra||{}));
+add('warm',60,'catcow');add('warm',40,'armcircles');
+const MAIN=EX.filter(e=>e.sec==='main');
+add('rest',20,MAIN[0].id,{n:'Przygotuj się',side:'teraz: '+MAIN[0].n,round:1});
+for(let r=1;r<=2;r++){MAIN.forEach((e,i)=>{
+ add('work',40,e.id,{round:r,sides:e.sides});
+ const lastOne=r===2&&i===MAIN.length-1;
+ const nx=lastOne?EX[by('table')]:(i<MAIN.length-1?MAIN[i+1]:MAIN[0]);
+ add('rest',20,nx.id,{n:'Przerwa',side:(lastOne?'teraz rozciąganie: ':(i===MAIN.length-1?'obwód 2 · ':'')+'teraz: ')+nx.n,round:lastOne?0:(i===MAIN.length-1?2:r)});
+});}
+add('cool',30,'table');add('cool',30,'doorway');
+const TOTAL=S.reduce((a,b)=>a+b.d,0);
+
+const $=id=>document.getElementById(id);
+const C=2*Math.PI*52;
+let idx=0,left=S[0].d,run=false,timer=null,endAt=0,ac=null,lock=null,tickOn=true;
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const PH={warm:'rozgrzewka',work:'praca',rest:'przerwa',cool:'rozciąganie'};
+$('tCap').textContent='minutnik · '+fmt(TOTAL);
+
+function beep(f,ms,v){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v||.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+ms/1000);o.start();o.stop(ac.currentTime+ms/1000);}catch(e){}}
+function chime(up){const a=up?[784,1047]:[1047,784];beep(a[0],260);setTimeout(()=>beep(a[1],520),180);}
+function click(){try{if(!ac||!tickOn)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1800;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.03);o.start();o.stop(ac.currentTime+.035);}catch(e){}}
+function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function elapsed(){let e=0;for(let i=0;i<idx;i++)e+=S[i].d;return e+(S[idx].d-left);}
+function nextName(){for(let i=idx+1;i<S.length;i++){if(S[i].k!=='rest')return S[i].n;}return 'koniec';}
+function setMedia(id){
+ const e=EX[by(id)],im=$('tImg'),src='img/'+FILE[id];
+ if(im.getAttribute('src')!==src){im.setAttribute('src',src);im.alt=e.n;}
+}
+function draw(){
+ const s=S[idx],ph=$('tPhase');
+ ph.className='phase'+(s.k==='work'?' work':s.k==='rest'?' rest':'');
+ ph.textContent=PH[s.k];
+ $('tName').textContent=s.n;
+ let side=s.side||'';
+ if(s.sides)side=left>s.d/2?s.sides[0]:s.sides[1];
+ $('tSide').textContent=side;
+ $('tNext').textContent='dalej: '+nextName();
+ $('tTime').textContent=fmt(left);
+ $('tArc').setAttribute('stroke-dashoffset',String(C*(1-left/s.d)));
+ $('tArc').setAttribute('stroke',s.k==='rest'?'#c3c6f1':'#f5d873');
+ setMedia(s.id);
+ $('tBar').style.width=(elapsed()/TOTAL*100)+'%';
+ $('tRound').textContent=s.k==='warm'?'rozgrzewka':s.k==='cool'?'rozciąganie':(s.round?'obwód '+s.round+' z 2':'rozciąganie');
+ $('tLeft').textContent='zostało '+fmt(TOTAL-elapsed());
+ $('bStart').textContent=run?'Pauza':(elapsed()>0&&elapsed()<TOTAL?'Wznów':'Start');
+ $('mTime').textContent=fmt(left);$('mPhase').textContent=ph.textContent;
+ $('mini').classList.toggle('work',s.k==='work');$('mini').classList.toggle('rest',s.k==='rest');
+ $('mName').textContent=s.n+(s.sides?' · '+side:'');$('mBtn').textContent=run?'Pauza':'Wznów';
+ document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('now',run&&i===s.card));
+}
+function go(i,keep){idx=i;if(!keep)left=S[i].d;const s=S[i];$('tLive').textContent=s.n+(s.side?', '+s.side:'');chime(s.k!=='rest');vib(s.k!=='rest'?[200,80,200]:150);draw();}
+
+/* dziennik treningów w tym telefonie */
+function getLog(){try{return JSON.parse(localStorage.getItem('plecy-log')||'[]');}catch(e){return [];}}
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime();}
+function drawLog(){
+ const log=getLog(),w=log.filter(t=>t>=weekStart()).length;
+ $('logTxt').textContent=w+' z 3 treningów'+(log.length?' · razem '+log.length:'');
+ document.querySelectorAll('#dots i').forEach((el,i)=>{el.classList.toggle('on',i<w);el.textContent=i<w?'✓':String(i+1);});
+ return log.length;
+}
+function addLog(){const log=getLog();log.push(Date.now());try{localStorage.setItem('plecy-log',JSON.stringify(log));}catch(e){}return drawLog();}
+
+function finish(){
+ stop();left=0;const n=addLog();report(n);
+ $('tName').textContent='Gotowe! Dobra robota';$('tSide').textContent='trening nr '+n+' zaliczony ✓';$('tNext').textContent='';
+ beep(990,700);vib([300,100,300]);$('tBar').style.width='100%';$('tLeft').textContent='zostało 0:00';$('tTime').textContent='0:00';
+ $('tArc').setAttribute('stroke-dashoffset',String(C));$('bStart').textContent='Start';$('mini').classList.remove('on');
+ $('tPhase').className='phase work';$('tPhase').textContent='koniec';
+}
+function tick(){
+ const now=Date.now();let nl=Math.ceil((endAt-now)/1000);
+ if(nl===left)return;
+ let moved=false;
+ while(nl<=0){if(idx>=S.length-1){finish();return;}idx++;endAt+=S[idx].d*1000;nl=Math.ceil((endAt-now)/1000);moved=true;}
+ const step=left-nl;left=nl;const s=S[idx];
+ if(moved){go(idx,true);return;}
+ if(step===1){
+  if(s.sides&&left===s.d/2){beep(700,250);vib(120);$('tLive').textContent='zmiana strony';}
+  else if(left<=3)beep(660,120);
+  else click();
+ }
+ draw();
+}
+function wake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{lock=l;}).catch(()=>{});}catch(e){}}
+function start(){
+ try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}catch(e){}
+ wake();
+ if(left<=0||elapsed()>=TOTAL){idx=0;left=S[0].d;}
+ run=true;clearInterval(timer);
+ if(elapsed()===0)go(0);
+ endAt=Date.now()+left*1000;timer=setInterval(tick,250);
+ $('mini').classList.add('on');draw();
+}
+function stop(){run=false;clearInterval(timer);try{if(lock){lock.release();lock=null;}}catch(e){}draw();}
+const toggle=()=>run?stop():start();
+$('bStart').addEventListener('click',toggle);
+$('mBtn').addEventListener('click',toggle);
+$('bReset').addEventListener('click',()=>{stop();idx=0;left=S[0].d;$('mini').classList.remove('on');draw();});
+$('bTick').addEventListener('click',function(){tickOn=!tickOn;this.textContent='Tykanie: '+(tickOn?'wł.':'wył.');this.setAttribute('aria-pressed',String(tickOn));});
+function hint(on){$('sHint').style.display=on?'block':'none';}
+function wakeAudio(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state!=='running')ac.resume().then(()=>hint(false)).catch(()=>{});}catch(e){}setTimeout(()=>hint(run&&(!ac||ac.state!=='running')),300);}
+document.addEventListener('pointerdown',()=>{if(run)wakeAudio();},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run){tick();wakeAudio();wake();}});
+/* wysyłka po cichu; jeśli brak internetu, czeka i wysyła przy następnym otwarciu */
+function getQ(){try{return JSON.parse(localStorage.getItem('plecy-queue')||'[]');}catch(e){return [];}}
+function setQ(q){try{localStorage.setItem('plecy-queue',JSON.stringify(q));}catch(e){}}
+let sending=false;
+function flush(){
+ if(sending||!/^https:\/\/script\.google\.com\//.test(REPORT_URL))return;
+ const q=getQ();if(!q.length)return;sending=true;
+ fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q[0])})
+  .then(()=>{const r=getQ();r.shift();setQ(r);sending=false;flush();})
+  .catch(()=>{sending=false;});
+}
+function report(n){const q=getQ();q.push({key:REPORT_KEY,at:new Date().toISOString(),n:n});setQ(q);flush();}
+window.addEventListener('online',flush);
+drawLog();draw();flush();
+}
+</script>
+</body>
+</html>
